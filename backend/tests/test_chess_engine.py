@@ -85,11 +85,8 @@ def test_pawn_promotion_is_legal() -> None:
 
 
 def test_stalemate_is_detected_as_automatic_game_end() -> None:
-    fen = "7k/5K2/6Q1/8/8/8/8/8 b - - 0 1"
-    result = apply_uci_move(
-        "7k/5K2/6Q1/8/8/8/8/8 w - - 0 1",
-        "g6g7",
-    )
+    fen = "7k/5K2/8/6Q1/8/8/8/8 w - - 0 1"
+    result = apply_uci_move(fen, "g5g6")
 
     assert result.is_stalemate is True
     assert result.is_game_over is True
