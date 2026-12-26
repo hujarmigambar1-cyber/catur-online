@@ -1,12 +1,13 @@
 # Chess Arena Online
 
-Game catur online lintas platform: Android, Windows, dan Web. Produk **Free to Play** dengan mode multiplayer online dan bermain melawan komputer (AI).
+Game catur lintas platform untuk Android, Windows, dan Web. Produk **Free to Play** dengan mode multiplayer online dan bermain melawan komputer (AI).
 
-## Status
+## Status proyek
 
-- Tahap: perencanaan dan spesifikasi MVP.
-- Belum ada aplikasi produksi, backend aktif, database Supabase, atau deployment.
-- Dokumen desain menjadi acuan sebelum implementasi.
+- Tahap: fondasi backend dan mesin aturan catur sudah dibuat.
+- FastAPI, wrapper aturan catur, dan Game Service berbasis memori sudah tersedia.
+- GitHub Actions backend CI terakhir: **22 tes lulus** (run #7).
+- Belum ada autentikasi produksi, database persisten, multiplayer WebSocket, aplikasi client, atau deployment produksi.
 
 ## Keputusan produk
 
@@ -34,12 +35,20 @@ Game catur online lintas platform: Android, Windows, dan Web. Produk **Free to P
 
 Teknologi dan free-tier perlu diverifikasi kembali saat implementasi. Gratis untuk pemain tidak berarti seluruh infrastruktur bebas biaya tanpa batas.
 
-## Dokumen
+## Dokumentasi
 
+Mulai dari [Indeks Dokumentasi](docs/README.md) untuk melihat seluruh spesifikasi, rancangan database/API, arsitektur, keamanan, pengujian, dan deployment.
+
+Dokumen utama:
 - [Project Specification](docs/PROJECT_SPEC.md)
+- [Architecture](docs/ARCHITECTURE.md)
 - [Database Design](docs/DATABASE.md)
 - [API & WebSocket Specification](docs/API_SPEC.md)
 - [Roadmap MVP](docs/ROADMAP.md)
+- [Game Service](docs/GAME_SERVICE.md)
+- [Security](docs/SECURITY.md)
+- [Testing](docs/TESTING.md)
+- [Deployment](docs/DEPLOYMENT.md)
 
 ## Prinsip keamanan
 
@@ -61,4 +70,4 @@ docs/          Spesifikasi dan keputusan teknis
 .github/       GitHub Actions workflows
 ```
 
-Lihat `docs/ROADMAP.md` untuk urutan implementasi. Tidak ada secret, password, atau kredensial yang disimpan di repository ini.
+Struktur client dan database di atas masih merupakan target; belum seluruh folder dibuat. Tidak ada secret, password, atau kredensial yang disimpan di repository ini.
