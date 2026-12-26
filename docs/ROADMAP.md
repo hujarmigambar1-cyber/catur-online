@@ -1,28 +1,49 @@
 # Roadmap — Chess Arena Online
 
+## Status saat ini (26 Desember 2026)
+
+Fondasi backend sudah mulai diimplementasikan. Ini bukan berarti MVP sudah selesai.
+
+| Komponen | Status |
+|---|---|
+| Spesifikasi produk, API, database, arsitektur, keamanan, testing, deployment | Terdokumentasi sebagai rancangan/panduan |
+| FastAPI + health endpoint | Implemented |
+| python-chess wrapper + unit tests | Implemented |
+| Game Service + in-memory repository + unit tests | Implemented; development only |
+| Backend CI | Aktif; run #7 lulus dengan 22 tes |
+| Supabase Auth/JWT verification | Belum |
+| PostgreSQL repository dan migration | Belum |
+| Public game REST/WebSocket | Belum |
+| Matchmaking, friend room, clocks | Belum |
+| Stockfish | Belum |
+| Web, Android, Delphi clients | Belum |
+| Production deployment | Belum |
+
 ## Prinsip pelaksanaan
 
 Bangun dan uji satu alur end-to-end sebelum memperbanyak platform. Client Web menjadi reference client pertama; setelah API dan protokol stabil, Android dan Delphi mengimplementasikan kontrak yang sama.
 
 ## Phase 0 — Project foundation
-- [ ] Tetapkan keputusan arsitektur dan versi runtime.
-- [ ] Siapkan struktur repository dan aturan kontribusi.
-- [ ] Tambahkan dokumentasi, coding standards, dan threat model ringkas.
-- [ ] Siapkan CI untuk lint, unit test, dan build backend.
-- [ ] Buat daftar konfigurasi environment; tidak menyimpan secret di Git.
+- [x] Tetapkan keputusan arsitektur awal dan versi runtime backend.
+- [x] Siapkan repository dan struktur backend awal.
+- [x] Tambahkan dokumentasi produk, arsitektur, keamanan, pengujian, dan operasional.
+- [ ] Tetapkan coding standards dan aturan kontribusi rinci.
+- [ ] Lengkapi CI dengan lint, type-check, dependency/security scan, dan build checks.
+- [x] Buat daftar konfigurasi environment; tidak menyimpan secret di Git.
 
-Exit criteria: struktur proyek dan pipeline dasar berjalan.
+Exit criteria: struktur proyek dan pipeline dasar berjalan. **Fondasi awal tercapai; quality gates lanjutan masih terbuka.**
 
 ## Phase 1 — Chess rules and backend foundation
-- [ ] FastAPI app dan health endpoint.
+- [x] FastAPI app dan health endpoint.
 - [ ] Supabase Auth token verification.
-- [ ] Database schema dan RLS migrations (setelah review).
-- [ ] Integrasi python-chess untuk validasi legal move.
-- [ ] Unit test aturan khusus: castling, en passant, promotion, checkmate, stalemate, repetition, dan draw.
-- [ ] Model game state, versioning, dan clock server.
+- [ ] Database schema dan RLS migrations (setelah review dan persetujuan).
+- [x] Integrasi python-chess untuk validasi legal move.
+- [ ] Lengkapi unit test repetition dan seluruh kondisi draw yang relevan.
+- [x] Model game state, versioning dasar, dan in-memory move history.
+- [ ] Server-authoritative clock dan timeout.
 - [ ] REST profile, game snapshot, dan history dasar.
 
-Exit criteria: backend dapat membuat game uji, menerima langkah legal, menolak langkah ilegal, dan menentukan kondisi akhir secara konsisten.
+Exit criteria: backend dapat membuat game uji, menerima langkah legal, menolak langkah ilegal, dan menentukan kondisi akhir secara konsisten. **Aturan catur dan service dasar tersedia; autentikasi, persistence, clock, dan API publik masih harus dibuat.**
 
 ## Phase 2 — Real-time multiplayer
 - [ ] WebSocket authentication.
